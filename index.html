@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agenda | InPETU hub</title>
+
+  <!-- Mesmas fontes usadas no site do InPETU hub -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+  <!-- ================= CABEÇALHO ================= -->
+  <header class="topo">
+    <div class="topo-conteudo">
+      <a href="https://inpetuhub.sites.ufsc.br/" class="logo">
+        <img src="https://inpetuhub.sites.ufsc.br/wp-content/uploads/2026/05/Group-277-1-scaled.png" alt="InPETU hub">
+      </a>
+
+      <button class="menu-mobile" id="btnMenu" aria-label="Abrir menu">&#9776;</button>
+
+      <nav class="menu" id="menu">
+        <a href="https://inpetuhub.sites.ufsc.br/">Início</a>
+        <a href="https://inpetuhub.sites.ufsc.br/aa_rasunho_sobre/">Sobre</a>
+        <a href="https://inpetuhub.sites.ufsc.br/acoes-mobilizadoras/" class="tem-seta">Iniciativas</a>
+        <a href="https://inpetuhub.sites.ufsc.br/category/eventos/" class="tem-seta">Notícias e Eventos</a>
+        <a href="index.html" class="ativo">Agenda</a>
+        <a href="https://inpetuhub.sites.ufsc.br/contato/">Contato</a>
+      </nav>
+
+      <!-- Conta do usuário: "Entrar" ou o nome de quem está logado -->
+      <div class="conta" id="conta">
+        <button type="button" class="btn-conta" id="btnConta">Entrar</button>
+        <div class="menu-conta escondido" id="menuConta">
+          <p class="menu-conta-nome" id="menuContaNome"></p>
+          <button type="button" id="btnMeusDados">Meus dados</button>
+          <!-- Só aparece para o super usuário: abre a página do administrador -->
+          <a href="gerenciamentoCadastro/gerenciamentoCadastro.html" id="btnSupervisao" class="escondido">Gerenciamento (administrador)</a>
+          <button type="button" id="btnSair">Sair</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= CONTEÚDO PRINCIPAL ================= -->
+  <main class="pagina">
+    <section class="cartao" id="cartao">
+
+      <!-- Lado esquerdo (azul) -->
+      <div class="cartao-esquerda">
+        <p class="selo">INPETU HUB <span>– Reserva</span></p>
+        <h1>Agenda de Eventos, Visitações e Conexões</h1>
+        <p>
+          O InPETU Hub, em parceria com o Sapiens Parque, reúne em sua agenda as principais
+          iniciativas que movimentam o ecossistema de inovação de Florianópolis. Aqui você
+          encontra eventos, workshops, programas, encontros, capacitações e experiências que
+          aproximam pessoas, empresas, universidades, startups e instituições comprometidas
+          com a geração de conhecimento, empreendedorismo e desenvolvimento sustentável.
+        </p>
+        <p>
+          Explore as oportunidades, amplie sua rede de contatos e participe das ações que estão
+          construindo o futuro da inovação em Santa Catarina.
+        </p>
+      </div>
+
+      <!-- Lado direito (calendário + reserva) -->
+      <div class="cartao-direita">
+
+        <!-- Calendário -->
+        <div class="calendario">
+          <div class="calendario-topo">
+            <button class="btn-seta" id="mesAnterior" aria-label="Mês anterior">&#8249;</button>
+            <h2 id="tituloMes">Mês Ano</h2>
+            <button class="btn-seta" id="mesSeguinte" aria-label="Próximo mês">&#8250;</button>
+          </div>
+
+          <div class="dias-semana">
+            <span>seg</span><span>ter</span><span>qua</span><span>qui</span>
+            <span>sex</span><span>sab</span><span>dom</span>
+          </div>
+
+          <!--
+            Os 42 quadradinhos do calendário (6 semanas x 7 dias).
+            O index.js só coloca o número do dia e muda as cores (classes).
+          -->
+          <div class="dias" id="dias">
+            <!-- semana 1 -->
+            <button type="button" class="dia"></button><button type="button" class="dia"></button><button type="button" class="dia"></button><button type="button" class="dia"></button><button type="button" class="dia"></button><button type="button" class="dia"></button><button type="button" class="dia"></button>
+            <!-- semana 2 -->
+            <button type="button" class="dia"></button><button type="button" class="dia"></button><button type="button" class="dia"></button><button type="button" class="dia"></button><button type="button" class="dia"></button><button type="button" class="dia"></button><button type="button" class="dia"></button>
+            <!-- semana 3 -->
+            <button type="button" class="dia"></button><button type="button" class="dia"></button><button type="button" class="dia"></button><button type="button" class="dia"></button><button type="button" class="dia"></button><button type="button" class="dia"></button><button type="button" class="dia"></button>
+            <!-- semana 4 -->
+            <button type="button" class="dia"></button><button type="button" class="dia"></button><button type="button" class="dia"></button><button type="button" class="dia"></button><button type="button" class="dia"></button><button type="button" class="dia"></button><button type="button" class="dia"></button>
+            <!-- semana 5 -->
+            <button type="button" class="dia"></button><button type="button" class="dia"></button><button type="button" class="dia"></button><button type="button" class="dia"></button><button type="button" class="dia"></button><button type="button" class="dia"></button><button type="button" class="dia"></button>
+            <!-- semana 6 (fica escondida nos meses que cabem em 5 semanas) -->
+            <button type="button" class="dia"></button><button type="button" class="dia"></button><button type="button" class="dia"></button><button type="button" class="dia"></button><button type="button" class="dia"></button><button type="button" class="dia"></button><button type="button" class="dia"></button>
+          </div>
+        </div>
+
+        <!-- Lista das salas reservadas no dia clicado (só na agenda normal) -->
+        <div class="lista-dia escondido" id="listaDia">
+          <h3 id="listaDiaTitulo"></h3>
+
+          <!-- Carrossel vertical: mostra 3 salas por vez -->
+          <div class="carrossel-vertical">
+            <button type="button" class="btn-seta seta-cima" id="listaAcima" aria-label="Salas anteriores"><span>&#8249;</span></button>
+            <div class="lista-janela" id="listaJanela">
+              <ul id="listaDiaItens"></ul>
+            </div>
+            <button type="button" class="btn-seta seta-baixo" id="listaAbaixo" aria-label="Próximas salas"><span>&#8250;</span></button>
+          </div>
+
+          <p class="lista-contador" id="listaContador"></p>
+        </div>
+
+        <!-- Botão que inicia o processo de reserva -->
+        <div class="area-botao" id="areaBotaoReservar">
+          <button class="btn-principal" id="btnReservar">Reservar</button>
+        </div>
+
+        <!-- Etapa de reserva (fica escondida até clicar em "Reservar") -->
+        <div class="reserva escondido" id="reserva">
+
+          <!-- Tipo de solicitação: reserva de sala ou visita guiada (RF15) -->
+          <div class="tipo-solicitacao" role="tablist">
+            <button type="button" class="tipo-botao ativo" data-tipo="sala" role="tab">Reserva de sala</button>
+            <button type="button" class="tipo-botao" data-tipo="visita" role="tab">Visita guiada</button>
+          </div>
+
+          <p class="dica" id="dica">Selecione um dia no calendário para ver as salas disponíveis.</p>
+
+          <!-- Carrossel das salas (some quando o tipo é "Visita guiada") -->
+          <div class="carrossel" id="carrossel">
+            <button class="btn-seta" id="carrosselAnterior" aria-label="Salas anteriores">&#8249;</button>
+            <div class="carrossel-janela" id="carrosselJanela">
+              <!-- As salas são criadas pelo index.js -->
+              <div class="carrossel-trilho" id="carrosselTrilho"></div>
+            </div>
+            <button class="btn-seta" id="carrosselSeguinte" aria-label="Próximas salas">&#8250;</button>
+          </div>
+
+          <!-- Formulário (aparece depois de escolher uma sala) -->
+          <form class="formulario escondido" id="formulario" novalidate>
+
+            <p class="resumo" id="resumo"></p>
+
+            <!-- Avisa se os dados vieram da conta ou convida para entrar -->
+            <p class="aviso-conta" id="avisoConta"></p>
+
+            <!-- Seletor de horário (dropdown personalizado) -->
+            <div class="horario" id="horario">
+              <button type="button" class="horario-botao" id="horarioBotao">
+                <span id="horarioTexto">--:-- &nbsp;-&nbsp; --:--</span>
+                <span class="horario-seta">&#8964;</span>
+              </button>
+              <ul class="horario-lista" id="horarioLista"></ul>
+            </div>
+            <span class="erro" id="erroHorario"></span>
+
+            <div class="campos">
+              <div class="campo campo-inteiro">
+                <input type="text" id="nome" placeholder="Insira o Nome completo ou Razão social">
+                <span class="erro" id="erroNome"></span>
+              </div>
+              <div class="campo">
+                <input type="text" id="documento" placeholder="Insira o CPF/CNPJ" maxlength="18">
+                <span class="erro" id="erroDocumento"></span>
+              </div>
+              <div class="campo">
+                <input type="email" id="email" placeholder="Insira o Email">
+                <span class="erro" id="erroEmail"></span>
+              </div>
+              <div class="campo">
+                <!-- Código do país (DDI) + telefone. As opções vêm do index.js -->
+                <div class="telefone-grupo">
+                  <select id="ddi" class="campo-ddi" aria-label="Código do país"></select>
+                  <input type="tel" id="telefone" placeholder="Insira o Telefone" maxlength="20">
+                </div>
+                <span class="erro" id="erroTelefone"></span>
+              </div>
+              <div class="campo">
+                <!-- Opções do RF08 -->
+                <select id="origem" required>
+                  <option value="">Como conheceu o InPETU hub?</option>
+                  <option>Site</option>
+                  <option>Google</option>
+                  <option>Instagram</option>
+                  <option>Facebook</option>
+                  <option>Indicação</option>
+                  <option>Evento</option>
+                  <option>Outro</option>
+                </select>
+                <span class="erro" id="erroOrigem"></span>
+              </div>
+              <div class="campo campo-inteiro">
+                <textarea id="tematica" placeholder="Temática da Empresa" rows="5"></textarea>
+                <span class="erro" id="erroTematica"></span>
+              </div>
+
+              <!-- Consentimento LGPD (RNF11) -->
+              <div class="campo campo-inteiro campo-check">
+                <label>
+                  <input type="checkbox" id="consentimento">
+                  <span>
+                    Autorizo o InPETU hub a usar meus dados (nome, CPF/CNPJ, e-mail e telefone)
+                    para analisar esta solicitação e entrar em contato, conforme a LGPD (Lei nº 13.709/2018).
+                  </span>
+                </label>
+                <span class="erro" id="erroConsentimento"></span>
+              </div>
+            </div>
+
+            <div class="area-botao">
+              <button type="submit" class="btn-principal btn-pequeno">Enviar Solicitação</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Fundo escuro que aparece quando a lista de horários está aberta -->
+  <div class="sombra escondido" id="sombra"></div>
+
+  <!-- Mensagem de sucesso -->
+  <div class="modal escondido" id="modal">
+    <div class="modal-caixa">
+      <div class="modal-icone">&#10003;</div>
+      <h3>Solicitação enviada!</h3>
+      <p id="modalTexto"></p>
+      <button class="btn-principal btn-pequeno" id="modalFechar">Fechar</button>
+    </div>
+  </div>
+
+  <!-- ================= CONTA: ENTRAR / CRIAR CONTA / MEUS DADOS ================= -->
+  <div class="modal escondido" id="modalConta">
+    <div class="modal-caixa modal-conta">
+      <button type="button" class="modal-x" id="fecharConta" aria-label="Fechar">&times;</button>
+
+      <!-- Abas (somem quando o usuário está editando os próprios dados) -->
+      <div class="tipo-solicitacao" id="abasConta">
+        <button type="button" class="tipo-botao ativo" data-aba-conta="entrar">Entrar</button>
+        <button type="button" class="tipo-botao" data-aba-conta="cadastro">Criar conta</button>
+      </div>
+
+      <h3 id="tituloConta">Entrar</h3>
+
+      <!-- Login -->
+      <form class="form-conta" id="formLogin" novalidate>
+        <div class="campo">
+          <label for="loginEmail">E-mail</label>
+          <input type="email" id="loginEmail" autocomplete="username">
+          <span class="erro" id="erroLoginEmail"></span>
+        </div>
+        <div class="campo">
+          <label for="loginSenha">Senha</label>
+          <input type="password" id="loginSenha" autocomplete="current-password">
+          <span class="erro" id="erroLoginSenha"></span>
+        </div>
+        <div class="area-botao">
+          <button type="submit" class="btn-principal btn-pequeno">Entrar</button>
+        </div>
+        <p class="troca-conta">Ainda não tem conta? <button type="button" class="link" data-aba-conta="cadastro">Cadastre-se</button></p>
+      </form>
+
+      <!-- Cadastro (também usado no "Meus dados") -->
+      <form class="form-conta escondido" id="formCadastro" novalidate>
+        <!-- Só aparece no "Meus dados" do super usuário -->
+        <p class="aviso-conta escondido" id="avisoSuper">
+          As informações do super usuário não podem ser alteradas.
+        </p>
+
+        <p class="rotulo">Cadastrar como</p>
+        <div class="tipo-solicitacao" id="tipoConta">
+          <button type="button" class="tipo-botao ativo" data-tipo-conta="pessoa">Pessoa física</button>
+          <button type="button" class="tipo-botao" data-tipo-conta="empresa">Empresa</button>
+        </div>
+
+        <div class="campos">
+          <div class="campo campo-inteiro">
+            <label for="cadNome" id="rotuloCadNome">Nome completo</label>
+            <input type="text" id="cadNome" autocomplete="name">
+            <span class="erro" id="erroCadNome"></span>
+          </div>
+          <div class="campo">
+            <label for="cadDocumento" id="rotuloCadDocumento">CPF</label>
+            <input type="text" id="cadDocumento" maxlength="14">
+            <span class="erro" id="erroCadDocumento"></span>
+          </div>
+          <div class="campo">
+            <label for="cadTelefone">Telefone</label>
+            <div class="telefone-grupo">
+              <select id="cadDdi" class="campo-ddi" aria-label="Código do país"></select>
+              <input type="tel" id="cadTelefone" maxlength="20" autocomplete="tel">
+            </div>
+            <span class="erro" id="erroCadTelefone"></span>
+          </div>
+          <!-- Só aparece para empresa -->
+          <div class="campo campo-inteiro escondido" id="campoResponsavel">
+            <label for="cadResponsavel">Nome do responsável</label>
+            <input type="text" id="cadResponsavel">
+            <span class="erro" id="erroCadResponsavel"></span>
+          </div>
+          <div class="campo campo-inteiro">
+            <label for="cadEmail">E-mail</label>
+            <input type="email" id="cadEmail" autocomplete="email">
+            <span class="erro" id="erroCadEmail"></span>
+          </div>
+          <div class="campo campo-inteiro">
+            <label for="cadOrigem">Como conheceu o InPETU hub?</label>
+            <select id="cadOrigem" required>
+              <option value="">Escolha uma opção</option>
+              <option>Site</option>
+              <option>Google</option>
+              <option>Instagram</option>
+              <option>Facebook</option>
+              <option>Indicação</option>
+              <option>Evento</option>
+              <option>Outro</option>
+            </select>
+            <span class="erro" id="erroCadOrigem"></span>
+          </div>
+
+          <!-- Só aparece no "Meus dados", para trocar a senha -->
+          <div class="campo campo-inteiro escondido" id="campoSenhaAtual">
+            <label for="cadSenhaAtual">Senha atual (só se for trocar a senha)</label>
+            <input type="password" id="cadSenhaAtual" autocomplete="current-password">
+            <span class="erro" id="erroCadSenhaAtual"></span>
+          </div>
+          <div class="campo" id="campoSenha">
+            <label for="cadSenha" id="rotuloCadSenha">Senha</label>
+            <input type="password" id="cadSenha" autocomplete="new-password">
+            <span class="erro" id="erroCadSenha"></span>
+          </div>
+          <div class="campo" id="campoSenha2">
+            <label for="cadSenha2">Repita a senha</label>
+            <input type="password" id="cadSenha2" autocomplete="new-password">
+            <span class="erro" id="erroCadSenha2"></span>
+          </div>
+
+          <!-- Consentimento LGPD (só no cadastro) -->
+          <div class="campo campo-inteiro campo-check" id="campoConsentimentoConta">
+            <label>
+              <input type="checkbox" id="cadConsentimento">
+              <span>
+                Autorizo o InPETU hub a guardar meus dados para preencher minhas solicitações
+                e entrar em contato, conforme a LGPD (Lei nº 13.709/2018).
+              </span>
+            </label>
+            <span class="erro" id="erroCadConsentimento"></span>
+          </div>
+        </div>
+
+        <div class="area-botao" id="areaSalvarConta">
+          <button type="submit" class="btn-principal btn-pequeno" id="btnSalvarConta">Criar conta</button>
+        </div>
+      </form>
+
+      <!-- Solicitações do usuário logado (aparece no "Meus dados") -->
+      <div class="minhas escondido" id="minhasSolicitacoes">
+        <h4>Minhas solicitações</h4>
+        <ul id="listaMinhas"></ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= PEDIDO DE ALTERAÇÃO DA RESERVA ================= -->
+  <div class="modal escondido" id="modalAlteracao">
+    <div class="modal-caixa modal-conta">
+      <button type="button" class="modal-x" id="fecharAlteracao" aria-label="Fechar">&times;</button>
+      <h3>Pedir alteração</h3>
+      <p class="aviso-conta" id="alteracaoAtual"></p>
+
+      <form class="form-conta" id="formAlteracao" novalidate>
+        <div class="campos">
+          <div class="campo">
+            <label for="altData">Nova data</label>
+            <input type="date" id="altData">
+            <span class="erro" id="erroAltData"></span>
+          </div>
+          <!-- Some na visita guiada -->
+          <div class="campo" id="campoAltSala">
+            <label for="altSala">Sala</label>
+            <select id="altSala"></select>
+          </div>
+          <div class="campo campo-inteiro">
+            <label for="altHorario">Novo horário</label>
+            <select id="altHorario"></select>
+            <span class="erro" id="erroAltHorario"></span>
+          </div>
+          <div class="campo campo-inteiro">
+            <label for="altMotivo">Motivo da alteração</label>
+            <textarea id="altMotivo" rows="3" placeholder="Explique por que você precisa alterar a reserva"></textarea>
+            <span class="erro" id="erroAltMotivo"></span>
+          </div>
+        </div>
+
+        <p class="troca-conta">A reserva continua no horário atual até a equipe permitir a alteração.</p>
+
+        <div class="modal-botoes">
+          <button type="button" class="btn-secundario" id="altVoltar">Voltar</button>
+          <button type="submit" class="btn-principal btn-pequeno">Enviar pedido</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= CONFIRMAR CANCELAMENTO (pelo próprio cliente) ================= -->
+  <div class="modal escondido" id="modalAcao">
+    <div class="modal-caixa">
+      <h3>Cancelar sua solicitação?</h3>
+      <p id="acaoTexto"></p>
+      <div class="modal-botoes">
+        <button type="button" class="btn-secundario" id="acaoVoltar">Voltar</button>
+        <button type="button" class="btn-principal btn-pequeno" id="acaoConfirmar">Cancelar solicitação</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mensagem rápida no canto da tela -->
+  <div class="aviso escondido" id="aviso"></div>
+
+  <script src="index.js"></script>
+</body>
+</html>

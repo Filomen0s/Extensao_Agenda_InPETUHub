@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gerenciamento | InPETU hub</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+  <!-- Reaproveita as cores, o cabeçalho, os botões e as janelas da agenda -->
+  <link rel="stylesheet" href="../index.css">
+  <!-- Estilos só desta página -->
+  <link rel="stylesheet" href="gerenciamentoCadastro.css">
+</head>
+<body>
+
+  <!-- ================= CABEÇALHO ================= -->
+  <header class="topo">
+    <div class="topo-conteudo">
+      <a href="../index.html" class="logo">
+        <img src="https://inpetuhub.sites.ufsc.br/wp-content/uploads/2026/05/Group-277-1-scaled.png" alt="InPETU hub">
+      </a>
+
+      <div class="admin-topo" id="adminTopo">
+        <span class="admin-nome" id="adminNome"></span>
+        <a href="../index.html" class="btn-secundario">&#8249; Agenda</a>
+        <button type="button" class="btn-secundario" id="btnSair">Sair</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="pagina">
+
+    <!-- Aparece para quem não é super usuário -->
+    <section class="supervisao sem-acesso escondido" id="semAcesso">
+      <p class="selo selo-azul">ACESSO RESTRITO</p>
+      <h1>Esta página é só para o administrador</h1>
+      <p>Entre na agenda com a conta de super usuário para gerenciar as reservas e os cadastros.</p>
+      <a href="../index.html" class="btn-principal btn-pequeno">Ir para a agenda e entrar</a>
+    </section>
+
+    <!-- ================= PAINEL DO ADMINISTRADOR ================= -->
+    <section class="supervisao escondido" id="painel">
+      <div class="supervisao-topo">
+        <div>
+          <p class="selo selo-azul">SUPER USUÁRIO</p>
+          <h1>Gerenciamento de reservas e cadastros</h1>
+        </div>
+        <input type="search" class="busca" id="busca" placeholder="Buscar por nome, e-mail, CPF/CNPJ ou sala">
+      </div>
+
+      <!-- Abas: o número de cada uma é preenchido pelo gerenciamentoCadastro.js -->
+      <div class="abas" id="abas">
+        <button type="button" class="aba ativo" data-filtro="em-analise">Em análise <span></span></button>
+        <button type="button" class="aba" data-filtro="alteracoes">Pedidos de alteração <span></span></button>
+        <button type="button" class="aba" data-filtro="confirmada">Confirmadas <span></span></button>
+        <button type="button" class="aba" data-filtro="encerradas">Recusadas e canceladas <span></span></button>
+        <button type="button" class="aba" data-filtro="todas">Todas <span></span></button>
+        <button type="button" class="aba" data-filtro="usuarios">Usuários <span></span></button>
+        <button type="button" class="aba" data-filtro="emails">E-mails enviados <span></span></button>
+      </div>
+
+      <div class="lista-supervisao" id="lista"></div>
+    </section>
+  </main>
+
+  <!-- ================= CONFIRMAR AÇÃO ================= -->
+  <div class="modal escondido" id="modalAcao">
+    <div class="modal-caixa">
+      <h3 id="acaoTitulo"></h3>
+      <p id="acaoTexto"></p>
+      <div class="campo" id="campoMotivo">
+        <textarea id="acaoMotivo" rows="3" placeholder="Motivo (obrigatório — vai no e-mail para o cliente)"></textarea>
+        <span class="erro" id="erroAcaoMotivo"></span>
+      </div>
+      <div class="modal-botoes">
+        <button type="button" class="btn-secundario" id="acaoVoltar">Voltar</button>
+        <button type="button" class="btn-principal btn-pequeno" id="acaoConfirmar">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mensagem rápida no canto da tela -->
+  <div class="aviso escondido" id="aviso"></div>
+
+  <script src="gerenciamentoCadastro.js"></script>
+</body>
+</html>
