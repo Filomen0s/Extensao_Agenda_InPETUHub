@@ -1,0 +1,7 @@
+# Publicação do site (front-end) no Netlify.
+# Só os arquivos do site vão para o ar: as pastas "servidor" e "banco" ficam de fora.
+# O back-end roda no Render (veja render.yaml) e o banco no Neon.
+
+[build]
+  command = "rm -rf publicar && mkdir publicar && cp -r index.html index.css index.js img gerenciamentoCadastro publicar/"
+  publish = "publicar"

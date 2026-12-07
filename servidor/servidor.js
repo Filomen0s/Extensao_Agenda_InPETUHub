@@ -20,10 +20,16 @@ if (!process.env.JWT_SECRET) {
 
 const app = express();
 
-app.use(cors());           // deixa o site aberto pelo Live Server (outra porta) usar a API
+// Deixa o site aberto em outro endereço (Netlify, Live Server) usar a API.
+// CORS_ORIGEM (opcional) limita aos endereços listados, separados por vírgula.
+const origens = (process.env.CORS_ORIGEM || '').split(',').map((o) => o.trim()).filter(Boolean);
+app.use(cors(origens.length > 0 ? { origin: origens } : undefined));
 app.use(express.json());   // lê o JSON que o site manda no corpo das requisições
 
 /* ---------------- API ---------------- */
+
+// Para o Render saber que o servidor está no ar (e para "acordar" o servidor)
+app.get('/api/saude', (req, res) => res.json({ ok: true }));
 
 app.use('/api', require('./rotas/conta'));
 app.use('/api', require('./rotas/reservas'));

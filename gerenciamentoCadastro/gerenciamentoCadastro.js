@@ -55,8 +55,10 @@ const STATUS_EMAIL = {
   "erro":     { texto: "Erro no envio", classe: "status-recusada" }
 };
 
-// Mesmo endereço do servidor usado no ../index.js
-const API = location.port === "3000" ? "" : "http://localhost:3000";
+// Mesmo endereço do servidor usado no ../index.js (local ou publicado no Render)
+const API_PUBLICADA = "https://inpetu-agenda-api.onrender.com";
+const NO_COMPUTADOR = ["localhost", "127.0.0.1", ""].includes(location.hostname);
+const API = location.port === "3000" ? "" : (NO_COMPUTADOR ? "http://localhost:3000" : API_PUBLICADA);
 const CHAVE_TOKEN = "inpetuToken";
 
 // Quais solicitações aparecem em cada aba

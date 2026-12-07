@@ -12,21 +12,32 @@ const { Pool, types } = require('pg');
 // em vez de virar um Date do JavaScript com fuso horário.
 types.setTypeParser(1082, (valor) => valor);
 
-const pool = new Pool({
-  user: process.env.DB_USER,
-  host: process.env.DB_HOST,
-  database: process.env.DB_NAME,
-  password: process.env.DB_PASSWORD,
-  port: Number(process.env.DB_PORT) || 5432,
-  max: 10   // até 10 conexões abertas ao mesmo tempo
-});
+/*
+  Duas formas de configurar:
+  - Publicado (Neon): DATABASE_URL com o endereço completo do banco (usa SSL).
+  - No computador: DB_HOST, DB_USER, DB_PASSWORD... do PostgreSQL local.
+*/
+const pool = new Pool(process.env.DATABASE_URL
+  ? {
+      connectionString: process.env.DATABASE_URL,
+      ssl: { rejectUnauthorized: true },
+      max: 10
+    }
+  : {
+      user: process.env.DB_USER,
+      host: process.env.DB_HOST,
+      database: process.env.DB_NAME,
+      password: process.env.DB_PASSWORD,
+      port: Number(process.env.DB_PORT) || 5432,
+      max: 10   // até 10 conexões abertas ao mesmo tempo
+    });
 
 // Se uma conexão parada cair (ex.: o PostgreSQL reiniciou), só avisa no
 // console em vez de derrubar o servidor inteiro
 pool.on('error', (erro) => console.error('Conexão com o banco caiu:', erro.message));
 
 // Testa a conexão quando o servidor liga
-if (!process.env.DB_PASSWORD) {
+if (!process.env.DATABASE_URL && !process.env.DB_PASSWORD) {
   console.error('⚠️  DB_PASSWORD está vazio no arquivo servidor/.env: coloque a senha do seu PostgreSQL.');
 }
 pool.query('SELECT 1')

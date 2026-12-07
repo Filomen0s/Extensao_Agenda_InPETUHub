@@ -89,10 +89,13 @@ const NOMES_SIMULADOS = [
 
 /*
   Endereço do servidor Node (pasta "servidor").
-  Aberto pelo próprio servidor (http://localhost:3000) usa o mesmo endereço;
-  aberto pelo Live Server ou direto do arquivo, chama a porta 3000.
+  - Aberto pelo próprio servidor (http://localhost:3000): usa o mesmo endereço.
+  - Aberto no computador pelo Live Server ou direto do arquivo: chama a porta 3000.
+  - Publicado (Netlify): chama o back-end publicado no Render (API_PUBLICADA).
 */
-const API = location.port === "3000" ? "" : "http://localhost:3000";
+const API_PUBLICADA = "https://inpetu-agenda-api.onrender.com";
+const NO_COMPUTADOR = ["localhost", "127.0.0.1", ""].includes(location.hostname);
+const API = location.port === "3000" ? "" : (NO_COMPUTADOR ? "http://localhost:3000" : API_PUBLICADA);
 const CHAVE_TOKEN = "inpetuToken";   // token de login guardado no navegador
 
 // As reservas que já existiam na agenda (simuladas) só vão até esta data.

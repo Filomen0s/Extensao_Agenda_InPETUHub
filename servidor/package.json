@@ -9,6 +9,9 @@
     "definir-senha-admin": "node definirSenhaAdmin.js"
   },
   "license": "ISC",
+  "engines": {
+    "node": ">=20"
+  },
   "dependencies": {
     "bcryptjs": "^3.0.3",
     "cors": "^2.8.6",
