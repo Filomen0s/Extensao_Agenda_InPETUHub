@@ -16,7 +16,7 @@ O cliente escolhe um dia no calendário, uma sala e um horário e envia a solici
 1. [Funcionalidades](#funcionalidades)
 2. [Tecnologias](#tecnologias)
 3. [Estrutura das pastas](#estrutura-das-pastas)
-4. [Como rodar o projeto](#como-rodar-o-projeto)
+4. [Como rodar o projeto](#como-rodar-o-projeto) · [Versão publicada](#versão-publicada)
 5. [Configuração do `.env`](#configuração-do-env)
 6. [Envio de e-mails](#envio-de-e-mails)
 7. [Super usuário e empresas parceiras](#super-usuário-e-empresas-parceiras)
@@ -163,6 +163,24 @@ Conexão com o banco bem sucedida! ✅
 - Painel da equipe: **http://localhost:3000/gerenciamentoCadastro/gerenciamentoCadastro.html** (entre com a conta do administrador).
 
 > O próprio servidor entrega o site, então não precisa do Live Server. Se mesmo assim abrir o site por outra porta (Live Server, por exemplo), ele continua chamando a API em `http://localhost:3000`. Por isso o servidor precisa estar ligado.
+
+---
+
+## Versão publicada
+
+| Parte | Serviço (gratuito) | Endereço |
+|---|---|---|
+| Site | Netlify | https://inpetu-agenda.netlify.app |
+| Painel da equipe | Netlify | https://inpetu-agenda.netlify.app/gerenciamentoCadastro/gerenciamentoCadastro.html |
+| Back-end (API) | Render | https://inpetu-agenda-api.onrender.com |
+| Banco de dados | Neon (PostgreSQL) | — |
+
+- **Atualizações:** a cada `git push` na branch `main`, o Netlify e o Render publicam a versão nova sozinhos.
+- **Netlify:** usa o `netlify.toml`, que publica só os arquivos do site.
+- **Render:** usa o `render.yaml`. Os valores secretos (`DATABASE_URL`, `SMTP_PASS`...) ficam só no painel do Render, em **Environment**.
+- **Sono do servidor:** no plano gratuito, o servidor do Render **dorme depois de 15 minutos sem uso**. A primeira visita depois disso demora cerca de 50 segundos.
+- **Porta de e-mail:** o plano gratuito do Render bloqueia as portas 465 e 587, por isso o e-mail usa a porta **2525** do Brevo.
+- **Banco no Neon:** para rodar o servidor no computador usando o banco do Neon, coloque `DATABASE_URL=...` no `.env`. Quando essa variável existe, as variáveis `DB_*` são ignoradas.
 
 ---
 
