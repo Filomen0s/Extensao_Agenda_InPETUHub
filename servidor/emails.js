@@ -22,7 +22,8 @@ async function descrever(client, data, salaId, horarioId) {
 
 /*
   Monta e grava o e-mail.
-  tipo: 'reserva-aceita' | 'reserva-recusada' | 'reserva-cancelada' | 'alteracao-recusada' | 'reserva-substituida'
+  tipo: 'reserva-aceita' | 'reserva-recusada' | 'reserva-cancelada' | 'reserva-substituida'
+      | 'alteracao-aprovada' | 'alteracao-recusada'
   r: linha da tabela reservas | alteracao: linha de alteracoes_reserva (só na alteração)
 */
 async function registrarEmail(client, tipo, r, motivo, alteracao) {
@@ -50,6 +51,12 @@ async function registrarEmail(client, tipo, r, motivo, alteracao) {
     assunto = `Sua solicitação de ${oQue} não pôde ser atendida — InPETU hub`;
     corpo = `${ola}Sua solicitação de ${oQue}\n${atual}\nnão pôde ser atendida.\n\n`
       + `Motivo: ${motivo}\n\nEscolha outro horário na nossa agenda e faça uma nova solicitação.${fim}`;
+  } else if (tipo === 'alteracao-aprovada') {
+    // r já está no horário novo; o antigo vem do pedido de alteração
+    const anterior = await descrever(client, alteracao.data_anterior, alteracao.sala_anterior_id, alteracao.horario_anterior_id);
+    assunto = 'Seu pedido de alteração foi aprovado — InPETU hub';
+    corpo = `${ola}Seu pedido de alteração foi aprovado.\n\nAntes:\n${anterior}\n\nAgora:\n${atual}\n\n`
+      + `Esperamos você no novo dia e horário.\n\n(Esta é uma mensagem automática.)${fim}`;
   } else {
     const pedido = await descrever(client, alteracao.nova_data, alteracao.nova_sala_id, alteracao.novo_horario_id);
     assunto = 'Seu pedido de alteração foi recusado — InPETU hub';

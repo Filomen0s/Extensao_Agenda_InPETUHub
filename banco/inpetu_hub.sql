@@ -49,7 +49,8 @@ CREATE TYPE status_alteracao AS ENUM ('pendente', 'aprovada', 'recusada');
 
 CREATE TYPE tipo_email AS ENUM ('reserva-recusada', 'reserva-cancelada', 'alteracao-recusada',
                                 'reserva-substituida',    -- pedido comum que perdeu o lugar para um parceiro
-                                'reserva-aceita');        -- solicitação aceita (pela equipe ou em 48h)
+                                'reserva-aceita',         -- solicitação aceita (pela equipe ou em 48h)
+                                'alteracao-aprovada');    -- pedido de alteração permitido pela equipe
 
 CREATE TYPE status_email AS ENUM ('pendente', 'enviado', 'erro');
 

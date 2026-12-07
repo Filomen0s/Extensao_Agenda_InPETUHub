@@ -48,7 +48,7 @@ O cliente escolhe um dia no calendário, uma sala e um horário e envia a solici
 - Somente quem é **super usuário** consegue abrir o painel.
 
 ### Automático (servidor)
-- **E-mails** quando a solicitação é aceita, recusada, cancelada ou substituída, e quando um pedido de alteração é recusado.
+- **E-mails** quando a solicitação é aceita, recusada, cancelada ou substituída, e quando um pedido de alteração é aprovado ou recusado.
 - **Aceite automático:** pedido sem resposta em **48 horas** é aceito pelo sistema.
 - **Prioridade de empresa parceira:** pode tomar o lugar de um pedido comum que ainda está em análise.
 
@@ -81,7 +81,8 @@ Extensao_Agenda_InPETUHub/
 ├── banco/
 │   ├── inpetu_hub.sql                  → cria TODAS as tabelas, regras e dados iniciais
 │   ├── migracao_01_parceiras.sql       → só para banco antigo: empresas parceiras e aceite em 48h
-│   └── migracao_02_email_aceita.sql    → só para banco antigo: e-mail de "solicitação aceita"
+│   ├── migracao_02_email_aceita.sql    → só para banco antigo: e-mail de "solicitação aceita"
+│   └── migracao_03_email_alteracao_aprovada.sql → só para banco antigo: e-mail de "alteração aprovada"
 └── servidor/
     ├── servidor.js           → liga o Express, as rotas e o site
     ├── db.js                 → conexão com o PostgreSQL (pool) e transações
@@ -126,7 +127,7 @@ cd Extensao_Agenda_InPETUHub
 
 O `inpetu_hub.sql` já tem tudo: tabelas, regras, salas, horários e a conta do administrador.
 
-> **Já tinha um banco de uma versão anterior?** Não rode o `inpetu_hub.sql` de novo. Rode só as migrações que faltam, em ordem: `migracao_01_parceiras.sql` e depois `migracao_02_email_aceita.sql`. Elas podem ser executadas mais de uma vez sem problema.
+> **Já tinha um banco de uma versão anterior?** Não rode o `inpetu_hub.sql` de novo. Rode só as migrações que faltam, em ordem: `migracao_01_parceiras.sql`, `migracao_02_email_aceita.sql` e `migracao_03_email_alteracao_aprovada.sql`. Elas podem ser executadas mais de uma vez sem problema.
 
 ### 4. Configurar o servidor
 ```bash
@@ -207,6 +208,7 @@ Os e-mails funcionam como uma **fila**:
 | A equipe recusa | "Sua solicitação foi recusada", com o motivo |
 | A equipe cancela uma reserva confirmada | "Sua reserva foi cancelada", com o motivo |
 | Uma empresa parceira toma o horário | "Sua solicitação não pôde ser atendida" |
+| A equipe permite um pedido de alteração | "Seu pedido de alteração foi aprovado", com o horário antigo e o novo |
 | A equipe recusa um pedido de alteração | "Seu pedido de alteração foi recusado", com o motivo |
 
 ### Configurar com o Brevo (gratuito, até 300 e-mails por dia)
@@ -340,7 +342,7 @@ Todas as rotas começam com `/api`. 🔒 = precisa estar logado. 👑 = precisa 
 | POST | `/api/admin/reservas/:id/liberar` 👑 | Confirma e envia o e-mail de aceite |
 | POST | `/api/admin/reservas/:id/recusar` 👑 | Recusa (`{ motivo }`) e envia o e-mail |
 | POST | `/api/admin/reservas/:id/cancelar` 👑 | Cancela uma confirmada (`{ motivo }`) e envia o e-mail |
-| POST | `/api/admin/alteracoes/:id/permitir` 👑 | Aplica o pedido de alteração |
+| POST | `/api/admin/alteracoes/:id/permitir` 👑 | Aplica o pedido de alteração e envia o e-mail |
 | POST | `/api/admin/alteracoes/:id/recusar` 👑 | Recusa a alteração (`{ motivo }`) e envia o e-mail |
 | GET | `/api/admin/usuarios` 👑 | Lista de usuários (somente leitura) |
 | GET | `/api/admin/emails` 👑 | E-mails e situação do envio |

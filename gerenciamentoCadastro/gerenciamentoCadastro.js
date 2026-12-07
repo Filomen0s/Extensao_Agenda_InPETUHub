@@ -451,7 +451,7 @@ function desenharEmails(emails) {
   const filtrados = emails.filter((e) => combinaComBusca([e.para, e.assunto, e.corpo]));
 
   const aviso = envioLigado
-    ? `<p class="aviso-simulado">Os e-mails são enviados automaticamente logo depois do aceite, da recusa ou do cancelamento.
+    ? `<p class="aviso-simulado">Os e-mails são enviados automaticamente logo depois do aceite, da recusa, do cancelamento ou da resposta a um pedido de alteração.
         Se o envio falhar, o servidor tenta de novo algumas vezes antes de marcar "Erro no envio".</p>`
     : `<p class="aviso-simulado">O envio está desligado: falta configurar o SMTP no arquivo servidor/.env.
         Os e-mails ficam "Na fila" e saem assim que o envio for ligado.</p>`;
@@ -529,7 +529,7 @@ const ACOES = {
   },
   "permitir-alteracao": {
     titulo: "Permitir a alteração?", botao: "Permitir", motivo: false,
-    texto: "A reserva passa para o novo dia/horário pedido pelo cliente.",
+    texto: "A reserva passa para o novo dia/horário pedido pelo cliente, que recebe um e-mail avisando que a alteração foi aprovada.",
     rota: (r) => `/api/admin/alteracoes/${r.alteracao.id}/permitir`
   },
   "recusar-alteracao": {

@@ -63,7 +63,7 @@ router.post('/emails/:id/reenviar', async (req, res) => {
   res.json({ aviso: 'E-mail colocado na fila de novo.' });
 });
 
-// Texto do aviso depois de liberar/recusar/cancelar
+// Texto do aviso depois de liberar/recusar/cancelar/responder alteração
 function avisoEmail(para) {
   return envioLigado
     ? `E-mail para ${para} sendo enviado.`
@@ -115,8 +115,9 @@ router.post('/reservas/:id/:acao', async (req, res) => {
 
 // POST /api/admin/alteracoes/:id/permitir
 router.post('/alteracoes/:id/permitir', async (req, res) => {
+  let email;
   try {
-    await transacao(async (client) => {
+    email = await transacao(async (client) => {
       const { rows: [a] } = await client.query(
         "SELECT * FROM alteracoes_reserva WHERE id = $1 AND status = 'pendente' FOR UPDATE",
         [req.params.id]
@@ -127,14 +128,18 @@ router.post('/alteracoes/:id/permitir', async (req, res) => {
       if (!STATUS_ATIVOS.includes(r.status)) throw new ErroApp(409, 'A reserva não está mais ativa.');
 
       // Move a reserva. Se o novo horário estiver ocupado, o gatilho do banco impede (erro 23P01).
-      await client.query(
-        'UPDATE reservas SET data = $2, sala_id = $3, horario_id = $4 WHERE id = $1',
+      const { rows: [movida] } = await client.query(
+        'UPDATE reservas SET data = $2, sala_id = $3, horario_id = $4 WHERE id = $1 RETURNING *',
         [a.reserva_id, a.nova_data, a.nova_sala_id, a.novo_horario_id]
       );
       await client.query(
         "UPDATE alteracoes_reserva SET status = 'aprovada', respondida_por_id = $2, respondida_em = NOW() WHERE id = $1",
         [a.id, req.usuario.id]
       );
+
+      // E-mail automático avisando o cliente do novo dia/horário
+      await registrarEmail(client, 'alteracao-aprovada', movida, null, a);
+      return movida.email;
     });
   } catch (erro) {
     if (erro.code === '23P01') {
@@ -143,7 +148,8 @@ router.post('/alteracoes/:id/permitir', async (req, res) => {
     throw erro;
   }
 
-  res.json({ aviso: 'Alteração permitida.' });
+  enviarPendentes();   // manda já, sem esperar a próxima rodada
+  res.json({ aviso: `Alteração permitida. ${avisoEmail(email)}` });
 });
 
 // POST /api/admin/alteracoes/:id/recusar   { motivo }
