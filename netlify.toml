@@ -5,3 +5,10 @@
 [build]
   command = "rm -rf publicar && mkdir publicar && cp -r index.html index.css index.js img gerenciamentoCadastro publicar/"
   publish = "publicar"
+
+# O Netlify tira o ".html" do endereço e deixa tudo em minúsculas
+# (/gerenciamentocadastro/gerenciamentocadastro). Esta regra entrega o painel nesse endereço.
+[[redirects]]
+  from = "/gerenciamentocadastro/gerenciamentocadastro"
+  to = "/gerenciamentoCadastro/gerenciamentoCadastro.html"
+  status = 200
